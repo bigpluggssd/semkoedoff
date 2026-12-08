@@ -1,7 +1,7 @@
 (function () {
   var REPO = 'bigpluggssd/semkoed';
-  var AUTOPLAY_MS = 3000;   
-  var PAUSE_MS = 3000; 
+  var AUTOPLAY_MS = 3000;   // сколько секунд фото на экране (мс)
+  var PAUSE_MS = 3000;      // пауза после ручного листания
   var EXTS = ['jpg', 'png', 'webp', 'jpeg'];
   var carousel = document.getElementById('carousel');
   var track = document.getElementById('track');
@@ -74,9 +74,11 @@
       if (e.key === 'ArrowLeft') { userGo(current() - 1); e.preventDefault(); }
       if (e.key === 'ArrowRight') { userGo(current() + 1); e.preventDefault(); }
     });
+
     ['touchstart', 'wheel'].forEach(function (ev) {
       track.addEventListener(ev, function () { pausedUntil = Date.now() + PAUSE_MS; }, { passive: true });
     });
+
     var down = false, startX = 0, startLeft = 0;
     track.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse') return;
