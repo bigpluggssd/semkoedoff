@@ -1,8 +1,14 @@
 (function () {
   var REPO = 'bigpluggssd/semkoed';
-  var AUTOPLAY_MS = 3000; 
-  var PAUSE_MS = 3000; 
+  var AUTOPLAY_MS = 3000;   
+  var PAUSE_MS = 3000;    
   var EXTS = ['jpg', 'png', 'webp', 'jpeg'];
+  var sel = document.getElementById('download');
+  sel.addEventListener('change', function () {
+    var url = sel.value;
+    sel.selectedIndex = 0;
+   if (url) window.location.href = url;
+  });
   var carousel = document.getElementById('carousel');
   var track = document.getElementById('track');
   var dotsBox = document.getElementById('dots');
@@ -74,7 +80,8 @@
       if (e.key === 'ArrowLeft') { userGo(current() - 1); e.preventDefault(); }
       if (e.key === 'ArrowRight') { userGo(current() + 1); e.preventDefault(); }
     });
-    ['touchstart', 'wheel'].forEach(function (ev) {
+
+     ['touchstart', 'wheel'].forEach(function (ev) {
       track.addEventListener(ev, function () { pausedUntil = Date.now() + PAUSE_MS; }, { passive: true });
     });
     var down = false, startX = 0, startLeft = 0;
