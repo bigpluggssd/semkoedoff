@@ -1,22 +1,8 @@
 (function () {
   var REPO = 'bigpluggssd/semkoed';
-  var AUTOPLAY_MS = 3000;   // сколько секунд фото на экране (мс)
-  var PAUSE_MS = 3000;      // пауза после ручного листания
+  var AUTOPLAY_MS = 3000;   
+  var PAUSE_MS = 3000; 
   var EXTS = ['jpg', 'png', 'webp', 'jpeg'];
-
-  /* ---------- Download: ссылка на файл из последнего релиза ---------- */
-  var dl = document.getElementById('download');
-  fetch('https://api.github.com/repos/' + REPO + '/releases/latest')
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (rel) {
-      if (rel && rel.assets && rel.assets.length) {
-        dl.href = rel.assets[0].browser_download_url;
-        dl.removeAttribute('target');
-      }
-    })
-    .catch(function () {}); // останется ссылка на страницу релизов
-
-  /* ---------- Карусель: photo/1.jpg, photo/2.png, ... ---------- */
   var carousel = document.getElementById('carousel');
   var track = document.getElementById('track');
   var dotsBox = document.getElementById('dots');
@@ -88,13 +74,9 @@
       if (e.key === 'ArrowLeft') { userGo(current() - 1); e.preventDefault(); }
       if (e.key === 'ArrowRight') { userGo(current() + 1); e.preventDefault(); }
     });
-
-    // любое ручное действие ставит автолистание на паузу
     ['touchstart', 'wheel'].forEach(function (ev) {
       track.addEventListener(ev, function () { pausedUntil = Date.now() + PAUSE_MS; }, { passive: true });
     });
-
-    // перетаскивание мышью
     var down = false, startX = 0, startLeft = 0;
     track.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse') return;
@@ -114,8 +96,6 @@
       track.classList.remove('dragging');
       userGo(current());
     });
-
-    // само крутится
     if (photos.length > 1) {
       timer = setInterval(function () {
         if (Date.now() < pausedUntil || document.hidden) return;
