@@ -1,0 +1,56 @@
+!Download
+android = https://github.com/bigpluggssd/semkoed/releases/latest/download/semkoed.apk
+windows = https://github.com/bigpluggssd/semkoedoff/releases/download/1.0/Semkoed.exe
+delay = 5
+hint = Загрузка начнётся сама. Нажми вне окна, чтобы отменить.
+hint en = The download starts by itself. Click outside the window to cancel.
+counter = on
+detect = 3
+ 
+!Android warning
+Файл .apk установится не из Google Play, поэтому Android может спросить разрешение.
+Разреши установку из этого источника для браузера или файлового менеджера, через который скачиваешь.
+Если Play Protect покажет предупреждение, выбери «Всё равно установить».
+ 
+!Android warning en
+The .apk file is not installed from Google Play, so Android may ask for permission.
+Allow installing from this source for the browser or file manager you downloaded it with.
+If Play Protect shows a warning, choose "Install anyway".
+ 
+!Windows warning
+Windows SmartScreen может написать «Windows защитила ваш компьютер», потому что у файла нет подписи.
+Нажми «Подробнее», затем «Выполнить в любом случае».
+ 
+!Windows warning en
+Windows SmartScreen may say "Windows protected your PC" because the file is not signed.
+Click "More info", then "Run anyway".
+ 
+!Button
+button 1 = https://bunnyphysx.itch.io/semkoed
+button 1 text = itch.io
+button 1 text en = itch.io
+button 2 = https://trashbox.ru/topics/228229/semkoed-port-pod-novyj-android
+button 2 text = TrashBox
+button 2 text en = TrashBox
+ 
+!DashBoard
+Релиз!
+Windows - 08.12.26
+Android - 08.12.26
+ 
+!DashBoard en
+Release!
+Windows - 08.12.26
+Android - 08.12.26
+ 
+!DashBoard settings
+left = auto
+right = auto
+ 
+!Preview
+title = Семкоед
+description = Скачать Семкоед для Android и Windows
+url = https://bigpluggssd.github.io/semkoedoff/
+image = photo/images.jpg
+icon = photo/icon.jpg
+ 
