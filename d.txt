@@ -37,7 +37,7 @@ button 2 text en = TrashBox
 Релиз!
 Windows - 08.12.26
 Android - 08.12.26
- 
+сайт в бета тесте возможны баги!
 !DashBoard en
 Release!
 Windows - 08.12.26
