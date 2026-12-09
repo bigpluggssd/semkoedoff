@@ -3,32 +3,840 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--PREVIEW-->
   <title>Семкоед</title>
-  <meta name="description" content="Семкоед">
-  <link rel="stylesheet" href="style.css?v=6">
+  <meta name="description" content="Скачать Семкоед для Android и Windows">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Семкоед">
+  <meta property="og:description" content="Скачать Семкоед для Android и Windows">
+  <meta name="twitter:card" content="summary">
+  <!--/PREVIEW-->
+  <style>
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #111;
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 80px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #d32f2f;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  border: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.btn-main { background: #2e7d32; font-size: 1.4rem; padding: 16px 48px; }
+.top {
+  position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 50;
+  display: flex; align-items: center; justify-content: flex-end; padding: 0 6px 0 12px;
+  overflow: hidden;
+  background-color: rgba(17, 17, 17, .5);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .03));
+  -webkit-backdrop-filter: blur(14px) saturate(1.8) brightness(1.15);
+  backdrop-filter: blur(14px) saturate(1.8) brightness(1.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -1px 0 rgba(255, 255, 255, .08), 0 8px 24px rgba(0, 0, 0, .35);
+}
+.top::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 0, rgba(255, 255, 255, .22) 6%, rgba(255, 255, 255, .05) 12%, transparent 20%);
+  background-size: 520px 100%; background-repeat: repeat-x;
+  background-position: calc(var(--sy, 0) * -.6px) 0;
+}
+.top::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(0, 220, 255, .55), rgba(255, 90, 220, .55), rgba(255, 210, 60, .5), transparent);
+}
+.top > * { position: relative; z-index: 1; }
+.top-right { display: flex; align-items: center; }
+.hbtn {
+  background: none; border: 0; padding: 8px 12px; color: #fff; cursor: pointer;
+  font: 700 1.05rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.count {
+  position: absolute; top: 0; height: 56px; display: flex; align-items: center;
+  font-size: .8rem; color: #e6e6e6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; pointer-events: none;
+}
+.count[hidden] { display: none; }
+.dd { position: relative; }
+.dd.fixed .dd-btn { position: fixed; top: 0; left: 0; z-index: 60; transform-origin: 0 0; will-change: transform; }
+.dd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 220px; }
+.dd-list {
+  position: fixed; inset: 0; z-index: 100; margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  background: rgba(0, 0, 0, .35);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.dd-list[hidden] { display: none; }
+.dd-list li { order: 1; }
+.dd-list li.mine { order: 0; }
+.dd-list li[hidden] { display: none; }
+.dd-list a {
+  display: flex; align-items: center; gap: 16px; padding: 8px 16px;
+  color: #fff; text-decoration: none; font-weight: 700; font-size: 2rem;
+}
+.dd-list a:focus { outline: none; }
+.yours { font-size: .95rem; font-weight: 400; color: #bbb; }
+.yours[hidden] { display: none; }
+.dd-android .ico { color: #3ddc84; }
+.dd-win .ico { color: #00a4ef; }
+.dd-android:hover, .dd-android:focus { color: #3ddc84; }
+.dd-win:hover, .dd-win:focus { color: #00a4ef; }
+.ico { width: 36px; height: 36px; flex: none; }
+.carousel { width: 100%; }
+.carousel[hidden] { display: none; }
+.track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; cursor: grab; outline: none;
+}
+.track::-webkit-scrollbar { display: none; }
+.track.dragging { scroll-snap-type: none; cursor: grabbing; }
+.slide { flex: 0 0 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; }
+.slide img {
+  display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain;
+  user-select: none; -webkit-user-drag: none;
+}
+.dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: #555; cursor: pointer; }
+.dot.active { background: #fff; }
+.stores { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; }
+.stores-row { display: flex; flex-wrap: nowrap; justify-content: center; gap: 12px; max-width: 100%; }
+.stores .btn { min-width: 0; padding: 12px 18px; text-align: center; overflow-wrap: anywhere; }
+.board-wrap { width: 100%; padding: 0 0 48px; }
+.board-wrap[hidden] { display: none; }
+.board {
+  width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto;
+  background: #1c1c1c; border: 1px solid #333; padding: 16px;
+  font-size: 1rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.ov {
+  position: fixed; inset: 0; padding: 16px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0, 0, 0, .5);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.ov[hidden] { display: none; }
+#warn { z-index: 200; } #help { z-index: 250; } #lang { z-index: 260; } #ask { z-index: 270; }
+.box { position: relative; width: 100%; max-width: 440px; background: #1c1c1c; border: 1px solid #333; padding: 20px; }
+.x {
+  position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; padding: 0;
+  background: none; border: 0; color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer;
+}
+.warn-text { white-space: pre-wrap; line-height: 1.5; font-size: .95rem; overflow-wrap: anywhere; }
+.warn-hint { margin-top: 12px; font-size: .85rem; color: #aaa; }
+.warn-hint[hidden] { display: none; }
+.warn-bar { display: flex; justify-content: center; height: 4px; margin-top: 18px; }
+.warn-fill { height: 100%; width: 100%; background: var(--c, #2e7d32); transform-origin: 50% 50%; will-change: transform; }
+.ask-text { font-size: 1.2rem; font-weight: 700; padding-right: 28px; }
+.ask-btns { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.ask-btns button { border: 0; padding: 10px 16px; font: 600 1rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer; color: #fff; background: #2c2c2c; }
+.ask-btns .yes { background: var(--c, #2e7d32); color: #111; }
+.help-box { max-width: 480px; max-height: 85vh; overflow: auto; }
+.help-box h2 { margin: 0 0 8px; font-size: 1.3rem; padding-right: 36px; }
+.acc-item { border-top: 1px solid #333; }
+.acc-head {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 0;
+  background: none; border: 0; color: #fff; text-align: left; cursor: pointer;
+  font: 700 1.15rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.acc-head .ico { width: 28px; height: 28px; }
+.acc-android .ico { color: #3ddc84; }
+.acc-win .ico { color: #00a4ef; }
+.chev { margin-left: auto; display: flex; transition: transform .3s ease; }
+.acc-item.open .chev { transform: rotate(180deg); }
+.acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.acc-item.open .acc-body { grid-template-rows: 1fr; }
+.acc-inner { overflow: hidden; min-height: 0; }
+.acc-inner p { margin: 0; padding: 0 0 16px; white-space: pre-wrap; line-height: 1.5; font-size: .95rem; overflow-wrap: anywhere; }
+.lang-box { max-width: 340px; }
+.lang-opt {
+  display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 6px;
+  background: none; border: 0; color: #fff; cursor: pointer; text-align: left;
+  font: 700 1.3rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.lang-opt + .lang-opt { border-top: 1px solid #333; }
+.lang-opt.sel::after { content: "\2713"; margin-left: auto; color: #3ddc84; }
+.flag { width: 42px; height: 22px; border-radius: 3px; flex: none; }
+.lb {
+  position: fixed; inset: 0; z-index: 300; background: rgba(0, 0, 0, .92);
+  display: flex; align-items: center; justify-content: center; cursor: zoom-out;
+}
+.lb[hidden] { display: none; }
+.lb img { max-width: 100vw; max-height: 100vh; object-fit: contain; }
+  </style>
 </head>
 <body>
+  <header class="top" id="top">
+    <div class="count" id="count" hidden></div>
+    <div class="top-right">
+      <button class="hbtn" id="langBtn" type="button" aria-label="Language">RU</button>
+      <button class="hbtn" id="helpBtn" type="button" aria-label="Help">?</button>
+    </div>
+  </header>
   <main>
     <h1>Семкоед</h1>
+    <div class="dd" id="dd">
+      <button class="btn btn-main dd-btn" id="ddBtn" type="button" aria-haspopup="menu" aria-expanded="false">Download <span aria-hidden="true">&#9662;</span></button>
+      <ul class="dd-list" id="ddList" role="menu" hidden>
+        <li role="none">
+          <a class="dd-android" data-os="android" role="menuitem" href="#">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9a6 6 0 0 1 12 0z"/><path fill="currentColor" d="M6 10h12v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><rect fill="currentColor" x="2.5" y="10" width="2.2" height="6.5" rx="1.1"/><rect fill="currentColor" x="19.3" y="10" width="2.2" height="6.5" rx="1.1"/><rect fill="currentColor" x="8.3" y="16.5" width="2.2" height="5" rx="1.1"/><rect fill="currentColor" x="13.5" y="16.5" width="2.2" height="5" rx="1.1"/><path stroke="currentColor" stroke-width="1" stroke-linecap="round" d="M8 3.3l1.3 2M16 3.3l-1.3 2"/><circle cx="9.5" cy="6.6" r=".8" fill="#111"/><circle cx="14.5" cy="6.6" r=".8" fill="#111"/></svg>
+            <span>Android</span> <span class="yours" hidden></span>
+          </a>
+        </li>
+        <li role="none">
+          <a class="dd-win" data-os="windows" role="menuitem" href="#">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
+            <span>Windows</span> <span class="yours" hidden></span>
+          </a>
+        </li>
+      </ul>
+    </div>
 
-    <select id="download" aria-label="Download">
-      <button type="button"><selectedcontent></selectedcontent></button>
-      <option value="" selected disabled hidden>Download</option>
-      <option value="https://github.com/bigpluggssd/semkoed/releases/latest/download/semkoed.apk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9a6 6 0 0 1 12 0z"/><path fill="currentColor" d="M6 10h12v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><rect fill="currentColor" x="2.5" y="10" width="2.2" height="6.5" rx="1.1"/><rect fill="currentColor" x="19.3" y="10" width="2.2" height="6.5" rx="1.1"/><rect fill="currentColor" x="8.3" y="16.5" width="2.2" height="5" rx="1.1"/><rect fill="currentColor" x="13.5" y="16.5" width="2.2" height="5" rx="1.1"/><path stroke="currentColor" stroke-width="1" stroke-linecap="round" d="M8 3.3l1.3 2M16 3.3l-1.3 2"/><circle cx="9.5" cy="6.6" r=".8" fill="#2e7d32"/><circle cx="14.5" cy="6.6" r=".8" fill="#2e7d32"/></svg><span>Android</span></option>
-      <option value="https://github.com/bigpluggssd/semkoedoff/releases/download/1.0/Semkoed.exe"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg><span>Windows</span></option>
-    </select>
-
-    <section class="carousel" id="carousel" aria-label="Скриншоты" hidden>
+    <section class="carousel" id="carousel" aria-label="Screenshots" hidden>
       <div class="track" id="track" tabindex="0"></div>
       <div class="dots" id="dots"></div>
     </section>
-
-    <div class="stores">
-      <div class="stores">
-      <a class="btn" href="https://bunnyphysx.itch.io/semkoed" target="_blank" rel="noopener">itch.io</a>
-      <a class="btn" href="https://trashbox.ru/topics/228229/semkoed-port-pod-novyj-android" target="_blank" rel="noopener">TrashBox</a>
-  </div>
+    <div class="stores" id="stores"></div>
   </main>
-  <script src="script.js?v=3"></script>
-  </body>
-  </html>
+  <div class="board-wrap" id="boardWrap" hidden><div class="board" id="board"></div></div>
+  <div class="ov" id="warn" hidden>
+    <div class="box">
+      <div class="warn-text" id="warnText"></div>
+      <div class="warn-hint" id="warnHint"></div>
+      <div class="warn-bar"><div class="warn-fill" id="warnFill"></div></div>
+    </div>
+  </div>
+  <div class="ov" id="ask" hidden>
+    <div class="box">
+      <button class="x" id="askX" type="button" aria-label="Close">&times;</button>
+      <div class="ask-text" id="askText"></div>
+      <div class="ask-btns">
+        <button class="yes" id="askYes" type="button"></button>
+        <button id="askNo" type="button"></button>
+      </div>
+      <div class="warn-bar"><div class="warn-fill" id="askFill"></div></div>
+    </div>
+  </div>
+  <div class="ov" id="help" hidden>
+    <div class="box help-box" role="dialog" aria-modal="true">
+      <button class="x" id="helpX" type="button" aria-label="Close">&times;</button>
+      <h2 id="helpTitle"></h2>
+      <div id="acc"></div>
+    </div>
+  </div>
+  <div class="ov" id="lang" hidden>
+    <div class="box lang-box" role="dialog" aria-modal="true">
+      <button class="x" id="langX" type="button" aria-label="Close">&times;</button>
+      <button class="lang-opt" data-lang="ru" type="button"><svg class="flag" viewBox="0 0 38 20" aria-hidden="true"><rect width="38" height="20" fill="#fff"/><rect y="6.67" width="38" height="6.67" fill="#0039a6"/><rect y="13.33" width="38" height="6.67" fill="#d52b1e"/></svg><span>Russian</span></button>
+      <button class="lang-opt" data-lang="en" type="button"><svg class="flag" viewBox="0 0 38 20" aria-hidden="true"><rect y="0.000" width="38" height="1.558" fill="#b22234"/><rect y="1.538" width="38" height="1.558" fill="#fff"/><rect y="3.077" width="38" height="1.558" fill="#b22234"/><rect y="4.615" width="38" height="1.558" fill="#fff"/><rect y="6.154" width="38" height="1.558" fill="#b22234"/><rect y="7.692" width="38" height="1.558" fill="#fff"/><rect y="9.231" width="38" height="1.558" fill="#b22234"/><rect y="10.769" width="38" height="1.558" fill="#fff"/><rect y="12.308" width="38" height="1.558" fill="#b22234"/><rect y="13.846" width="38" height="1.558" fill="#fff"/><rect y="15.385" width="38" height="1.558" fill="#b22234"/><rect y="16.923" width="38" height="1.558" fill="#fff"/><rect y="18.462" width="38" height="1.558" fill="#b22234"/><rect width="15.2" height="10.77" fill="#3c3b6e"/><circle cx="1.60" cy="1.30" r=".55" fill="#fff"/><circle cx="4.20" cy="1.30" r=".55" fill="#fff"/><circle cx="6.80" cy="1.30" r=".55" fill="#fff"/><circle cx="9.40" cy="1.30" r=".55" fill="#fff"/><circle cx="12.00" cy="1.30" r=".55" fill="#fff"/><circle cx="2.90" cy="2.85" r=".55" fill="#fff"/><circle cx="5.50" cy="2.85" r=".55" fill="#fff"/><circle cx="8.10" cy="2.85" r=".55" fill="#fff"/><circle cx="10.70" cy="2.85" r=".55" fill="#fff"/><circle cx="1.60" cy="4.40" r=".55" fill="#fff"/><circle cx="4.20" cy="4.40" r=".55" fill="#fff"/><circle cx="6.80" cy="4.40" r=".55" fill="#fff"/><circle cx="9.40" cy="4.40" r=".55" fill="#fff"/><circle cx="12.00" cy="4.40" r=".55" fill="#fff"/><circle cx="2.90" cy="5.95" r=".55" fill="#fff"/><circle cx="5.50" cy="5.95" r=".55" fill="#fff"/><circle cx="8.10" cy="5.95" r=".55" fill="#fff"/><circle cx="10.70" cy="5.95" r=".55" fill="#fff"/><circle cx="1.60" cy="7.50" r=".55" fill="#fff"/><circle cx="4.20" cy="7.50" r=".55" fill="#fff"/><circle cx="6.80" cy="7.50" r=".55" fill="#fff"/><circle cx="9.40" cy="7.50" r=".55" fill="#fff"/><circle cx="12.00" cy="7.50" r=".55" fill="#fff"/><circle cx="2.90" cy="9.05" r=".55" fill="#fff"/><circle cx="5.50" cy="9.05" r=".55" fill="#fff"/><circle cx="8.10" cy="9.05" r=".55" fill="#fff"/><circle cx="10.70" cy="9.05" r=".55" fill="#fff"/></svg><span>English</span></button>
+    </div>
+  </div>
+  <div class="lb" id="lb" hidden><img id="lbImg" alt=""></div>
+  <script type="text/plain" id="dDefault">// Файл настроек сайта. Строки, которые начинаются с //, пропускаются.
+// Раздел начинается со строки вида !Название
+// Английская версия раздела: добавь в конец названия en, например  !DashBoard en
+// Если английского текста нет, показывается русский.
+
+!Download
+// ссылки для выпадающего списка Download. Пустая ссылка скрывает пункт.
+android = https://github.com/bigpluggssd/semkoed/releases/latest/download/semkoed.apk
+windows = https://github.com/bigpluggssd/semkoedoff/releases/download/1.0/Semkoed.exe
+// сколько секунд показывать окно с предупреждением перед загрузкой (0 = сразу качать)
+delay = 5
+// подсказка под текстом в окне перед загрузкой
+hint = Загрузка начнётся сама. Нажми вне окна, чтобы отменить.
+hint en = The download starts by itself. Click outside the window to cancel.
+// счётчик «скачали N раз» в шапке: on или off (считает скачивания файлов из релизов GitHub)
+counter = on
+// сколько секунд висит вопрос «ты зашёл с Android?» (0 = не спрашивать)
+detect = 3
+
+!Android warning
+// Текст предупреждения: показывается перед загрузкой и в окне «?».
+Файл .apk установится не из Google Play, поэтому Android может спросить разрешение.
+Разреши установку из этого источника для браузера или файлового менеджера, через который скачиваешь.
+Если Play Protect покажет предупреждение, выбери «Всё равно установить».
+
+!Android warning en
+The .apk file is not installed from Google Play, so Android may ask for permission.
+Allow installing from this source for the browser or file manager you downloaded it with.
+If Play Protect shows a warning, choose "Install anyway".
+
+!Windows warning
+Windows SmartScreen может написать «Windows защитила ваш компьютер», потому что у файла нет подписи.
+Нажми «Подробнее», затем «Выполнить в любом случае».
+
+!Windows warning en
+Windows SmartScreen may say "Windows protected your PC" because the file is not signed.
+Click "More info", then "Run anyway".
+
+!Button
+// button N = ссылка, button N text = надпись, button N text en = надпись по-английски
+// Кнопки идут по номерам. В ряду до 5 штук, шестая и дальше переходят на новую строку.
+button 1 = #
+button 1 text = itch.io
+button 2 = #
+button 2 text = TrashBox
+// button 3 = https://example.com
+// button 3 text = Ещё одна
+// button 3 text en = Another one
+
+!DashBoard
+// Всё, что ниже, показывается на доске внизу страницы как есть.
+// Пустая строка делает отступ между абзацами. Писать можно сколько угодно.
+Здесь будет текст.
+
+!DashBoard en
+Text goes here.
+
+!DashBoard settings
+// left и right: отступ доски от края страницы в px, либо auto (по тексту).
+left = auto
+right = auto
+
+!Preview
+// Превью ссылки для Telegram и Discord. Эти строки читает только скрипт apply.py:
+// после правки запусти  python3 apply.py  и залей index.html. Боты не выполняют JavaScript,
+// поэтому напрямую из d.txt при открытии страницы они бы ничего не увидели.
+title = Семкоед
+description = Скачать Семкоед для Android и Windows
+// url = https://ТВОЙ_НИК.github.io/ИМЯ_РЕПО/
+// image = photo/1.jpg
+// icon = photo/icon.png
+</script>
+
+  <script>
+(function () {
+  var AUTOPLAY_MS = 3000; 
+  var PAUSE_MS = 3000; 
+  var EXTS = ['jpg', 'png', 'webp', 'jpeg'];
+  function $(id) { return document.getElementById(id); }
+  var lb = $('lb'), lbImg = $('lbImg');
+  var warnEl = $('warn'), warnText = $('warnText'), warnHint = $('warnHint'), warnFill = $('warnFill');
+  var askEl = $('ask'), askText = $('askText'), askYes = $('askYes'), askNo = $('askNo'), askFill = $('askFill');
+  var help = $('help'), langWin = $('lang'), acc = $('acc');
+  var ddBtn = $('ddBtn'), ddList = $('ddList');
+  var countEl = $('count'), langBtn = $('langBtn');
+  var warnAnim = null, askAnim = null, countValue = null, asked = false;
+  var cfg = { dl: {}, warn: { android: {}, windows: {} }, pv: {}, btns: {}, board: {}, set: {} };
+  var lang = 'ru';
+  try {
+    var sl = localStorage.getItem('sk_lang');
+    if (sl === 'ru' || sl === 'en') lang = sl;
+    else if (!/^ru/i.test(navigator.language || '')) lang = 'en';
+  } catch (e) {}
+  document.documentElement.lang = lang;
+  function pluralRu(n) {
+    var a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return 'раз';
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return 'раза';
+    return 'раз';
+  }
+  var T = {
+    ru: {
+      help: 'Как скачать',
+      counter: function (n) { return 'скачали ' + n.toLocaleString('ru-RU') + ' ' + pluralRu(n); },
+      askQ: function (os) { return 'Ты зашёл с ' + os + '?'; },
+      yes: 'Да, всё верно',
+      no: function (os) { return 'Нет, не с ' + os; },
+      mine: 'твоя система'
+    },
+    en: {
+      help: 'How to download',
+      counter: function (n) { return 'downloaded ' + n.toLocaleString('en-US') + (n === 1 ? ' time' : ' times'); },
+      askQ: function (os) { return 'Are you on ' + os + '?'; },
+      yes: "Yes, that's right",
+      no: function (os) { return 'No, not ' + os; },
+      mine: 'your system'
+    }
+  };
+  function t(k) { return T[lang][k]; }
+  function pick(obj) { return (obj && (obj[lang] || obj.ru)) || ''; }
+  var ua = navigator.userAgent || '';
+  var detected = /android/i.test(ua) ? 'android' : (/windows/i.test(ua) ? 'windows' : null);
+  var OSNAME = { android: 'Android', windows: 'Windows' };
+  function getSaved() { try { return JSON.parse(localStorage.getItem('sk_platform') || 'null'); } catch (e) { return null; } }
+  function save(o) { try { localStorage.setItem('sk_platform', JSON.stringify(o)); } catch (e) {} }
+  var saved = getSaved();
+
+  function markMine() {
+    var mine = saved && saved.yes ? saved.os : null;
+    [['android', '.dd-android'], ['windows', '.dd-win']].forEach(function (p) {
+      var a = document.querySelector(p[1]);
+      a.parentNode.classList.toggle('mine', p[0] === mine);
+      var y = a.querySelector('.yours');
+      y.hidden = p[0] !== mine;
+      y.textContent = '· ' + t('mine');
+    });
+  }
+
+  function closeAsk() {
+    if (askAnim) { askAnim.onfinish = null; askAnim.cancel(); askAnim = null; }
+    askEl.hidden = true;
+  }
+  function showAsk(os, sec) {
+    askText.textContent = t('askQ')(OSNAME[os]);
+    askYes.textContent = t('yes');
+    askNo.textContent = t('no')(OSNAME[os]);
+    askEl.style.setProperty('--c', os === 'windows' ? '#00a4ef' : '#3ddc84');
+    askEl.hidden = false;
+    askAnim = askFill.animate(
+      [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }],
+      { duration: sec * 1000, easing: 'linear', fill: 'forwards' }
+    );
+    askAnim.onfinish = closeAsk;                   // время вышло: ответ не засчитан
+    askYes.onclick = function () { save({ os: os, yes: true }); saved = getSaved(); closeAsk(); markMine(); };
+    askNo.onclick = function () { save({ os: os, yes: false }); saved = getSaved(); closeAsk(); markMine(); };
+  }
+  function maybeAsk() {
+    if (asked) return;
+    asked = true;
+    var sec = parseFloat(cfg.dl.detect);
+    if (isNaN(sec)) sec = 3;
+    if (!detected || sec <= 0) return;
+    if (saved && saved.os === detected) return;
+    showAsk(detected, sec);
+  }
+  function ddSet(open) {
+    ddList.hidden = !open;
+    ddBtn.setAttribute('aria-expanded', String(open));
+  }
+  ddBtn.addEventListener('click', function (e) { e.stopPropagation(); ddSet(ddList.hidden); });
+  document.addEventListener('click', function () { ddSet(false); });
+
+  function startDownload(url) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+  function closeWarn() {
+    if (warnAnim) { warnAnim.onfinish = null; warnAnim.cancel(); warnAnim = null; }
+    warnEl.hidden = true;
+  }
+  function showWarn(os, text, url, sec) {
+    warnText.textContent = text;
+    var hint = lang === 'en' ? (cfg.dl['hint en'] || cfg.dl.hint) : cfg.dl.hint;
+    warnHint.textContent = hint || '';
+    warnHint.hidden = !hint;
+    warnEl.style.setProperty('--c', os === 'windows' ? '#00a4ef' : '#3ddc84');
+    warnEl.hidden = false;
+    if (warnAnim) warnAnim.cancel();
+    warnAnim = warnFill.animate(
+      [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }],
+      { duration: sec * 1000, easing: 'linear', fill: 'forwards' }
+    );
+    warnAnim.onfinish = function () { closeWarn(); startDownload(url); };
+  }
+  ddList.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[data-os]') : null;
+    if (!a) return;
+    e.preventDefault();
+    var os = a.getAttribute('data-os');
+    var url = cfg.dl[os];
+    if (!url) return;
+    ddSet(false);
+    var sec = parseFloat(cfg.dl.delay);
+    if (isNaN(sec)) sec = 5;
+    var text = pick(cfg.warn[os]);
+    if (text && sec > 0) showWarn(os, text, url, sec);
+    else startDownload(url);
+  });
+  warnEl.addEventListener('click', function (e) { if (e.target === warnEl) closeWarn(); });
+  lb.addEventListener('click', function () { lb.hidden = true; });
+  help.addEventListener('click', function (e) { if (e.target === help) help.hidden = true; });
+  langWin.addEventListener('click', function (e) { if (e.target === langWin) langWin.hidden = true; });
+  askEl.addEventListener('click', function (e) { if (e.target === askEl) closeAsk(); });
+  $('helpX').addEventListener('click', function () { help.hidden = true; });
+  $('langX').addEventListener('click', function () { langWin.hidden = true; });
+  $('askX').addEventListener('click', closeAsk);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { ddSet(false); closeWarn(); closeAsk(); lb.hidden = true; help.hidden = true; langWin.hidden = true; }
+  });
+  function parse(text) {
+    text = text.split('<\\/').join('</');
+    var section = '', slang = 'ru';
+    var btns = {}, dl = {}, set = {}, pv = {};
+    var board = { ru: [], en: [] };
+    var warn = { android: { ru: [], en: [] }, windows: { ru: [], en: [] } };
+    text.replace(/\r/g, '').split('\n').forEach(function (raw) {
+      var line = raw.trim();
+      if (line.indexOf('//') === 0) return;
+      var h = /^!\s*(.+)$/.exec(line);
+      if (h) {
+        var name = h[1].trim().toLowerCase().replace(/\s+/g, ' ');
+        var m2 = /^(.*) en$/.exec(name);
+        if (m2) { section = m2[1]; slang = 'en'; } else { section = name; slang = 'ru'; }
+        return;
+      }
+      var m;
+      if (section === 'button') {
+        m = /^butt(?:on|om)\s*(\d+)\s*(text(?:\s+en)?)?\s*=\s*(.*)$/i.exec(line);
+        if (!m) return;
+        var n = parseInt(m[1], 10);
+        btns[n] = btns[n] || { text: {} };
+        if (!m[2]) btns[n].url = m[3].trim();
+        else btns[n].text[/en$/i.test(m[2]) ? 'en' : 'ru'] = m[3].trim();
+      } else if (section === 'dashboard') {
+        board[slang].push(raw.replace(/\s+$/, ''));
+      } else if (section === 'dashboard settings') {
+        m = /^(left|right)\s*=\s*(.*)$/i.exec(line);
+        if (m) set[m[1].toLowerCase()] = m[2].trim().toLowerCase();
+      } else if (section === 'download') {
+        m = /^(android|windows|delay|detect|counter|hint(?:\s+en)?)\s*=\s*(.*)$/i.exec(line);
+        if (m) dl[m[1].toLowerCase().replace(/\s+/g, ' ')] = m[2].trim();
+      } else if (section === 'android warning' || section === 'windows warning') {
+        warn[section.split(' ')[0]][slang].push(raw.replace(/\s+$/, ''));
+      } else if (section === 'preview') {
+        m = /^(\w+)\s*=\s*(.*)$/.exec(line);
+        if (m) pv[m[1].toLowerCase()] = m[2].trim();
+      }
+    });
+    function clean(a) { return a.join('\n').replace(/^\s*\n+|\n+\s*$/g, ''); }
+    return {
+      btns: btns, set: set, dl: dl, pv: pv,
+      board: { ru: clean(board.ru), en: clean(board.en) },
+      warn: {
+        android: { ru: clean(warn.android.ru), en: clean(warn.android.en) },
+        windows: { ru: clean(warn.windows.ru), en: clean(warn.windows.en) }
+      }
+    };
+  }
+
+  function px(v) {
+    var n = parseInt(v, 10);
+    return isNaN(n) ? null : n;   // null = auto
+  }
+  var CHEV = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function buildHelp() {
+    acc.textContent = '';
+    [['android', '.dd-android', 'acc-android'], ['windows', '.dd-win', 'acc-win']].forEach(function (p) {
+      var text = pick(cfg.warn[p[0]]);
+      if (!text) return;
+      var item = document.createElement('div');
+      item.className = 'acc-item ' + p[2];
+      var head = document.createElement('button');
+      head.type = 'button';
+      head.className = 'acc-head';
+      head.setAttribute('aria-expanded', 'false');
+      head.appendChild(document.querySelector(p[1] + ' svg').cloneNode(true));
+      var name = document.createElement('span');
+      name.textContent = OSNAME[p[0]];
+      head.appendChild(name);
+      var chev = document.createElement('span');
+      chev.className = 'chev';
+      chev.innerHTML = CHEV;
+      head.appendChild(chev);
+      var body = document.createElement('div');
+      body.className = 'acc-body';
+      var inner = document.createElement('div');
+      inner.className = 'acc-inner';
+      var para = document.createElement('p');
+      para.textContent = text;
+      inner.appendChild(para);
+      body.appendChild(inner);
+      head.addEventListener('click', function () {
+        var open = item.classList.toggle('open');
+        head.setAttribute('aria-expanded', String(open));
+      });
+      item.appendChild(head);
+      item.appendChild(body);
+      acc.appendChild(item);
+    });
+  }
+  function renderCount() {
+    if (countValue === null) { countEl.hidden = true; return; }
+    countEl.textContent = t('counter')(countValue);
+    countEl.hidden = false;
+    layout();
+  }
+  function renderLang() {
+    document.documentElement.lang = lang;
+    langBtn.textContent = lang.toUpperCase();
+    $('helpTitle').textContent = t('help');
+    help.querySelector('.box').setAttribute('aria-label', t('help'));
+    [].forEach.call(document.querySelectorAll('.lang-opt'), function (b) {
+      b.classList.toggle('sel', b.getAttribute('data-lang') === lang);
+    });
+    buildHelp();
+    markMine();
+    renderCount();
+
+    var box = $('stores');
+    box.textContent = '';
+    var nums = Object.keys(cfg.btns).map(Number).sort(function (a, b) { return a - b; });
+    for (var i = 0; i < nums.length; i += 5) {
+      var row = document.createElement('div');
+      row.className = 'stores-row';
+      nums.slice(i, i + 5).forEach(function (n) {
+        var b = cfg.btns[n];
+        var a = document.createElement('a');
+        a.className = 'btn';
+        a.href = b.url || '#';
+        if (b.url && b.url !== '#') { a.target = '_blank'; a.rel = 'noopener'; }
+        a.textContent = pick(b.text) || ('Button ' + n);
+        row.appendChild(a);
+      });
+      box.appendChild(row);
+    }
+    var wrap = $('boardWrap');
+    var board = $('board');
+    var txt = pick(cfg.board);
+    if (txt) {
+      board.textContent = txt;
+      var L = px(cfg.set.left), R = px(cfg.set.right);
+      board.style.marginLeft = L === null ? 'auto' : L + 'px';
+      board.style.marginRight = R === null ? 'auto' : R + 'px';
+      board.style.width = (L !== null && R !== null) ? 'auto' : 'fit-content';
+      wrap.hidden = false;
+    } else {
+      wrap.hidden = true;
+    }
+  }
+  function setLang(l) {
+    lang = l;
+    try { localStorage.setItem('sk_lang', l); } catch (e) {}
+    renderLang();
+  }
+  langBtn.addEventListener('click', function () { langWin.hidden = false; });
+  [].forEach.call(document.querySelectorAll('.lang-opt'), function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); langWin.hidden = true; });
+  });
+  $('helpBtn').addEventListener('click', function () { help.hidden = false; });
+  function repoOf(u) {
+    var m = /github\.com\/([^\/]+)\/([^\/]+)\//i.exec(u || '');
+    return m ? m[1] + '/' + m[2] : null;
+  }
+  function loadCount() {
+    if ((cfg.dl.counter || 'on').toLowerCase() === 'off') return;
+    var repos = [];
+    [cfg.dl.android, cfg.dl.windows].forEach(function (u) {
+      var r = repoOf(u);
+      if (r && repos.indexOf(r) < 0) repos.push(r);
+    });
+    if (!repos.length) return;
+    var key = repos.join();
+    try {
+      var c = JSON.parse(localStorage.getItem('sk_count') || 'null');
+      if (c && c.k === key && Date.now() - c.t < 600000) { countValue = c.v; renderCount(); return; }
+    } catch (e) {}
+    Promise.all(repos.map(function (r) {
+      return fetch('https://api.github.com/repos/' + r + '/releases?per_page=100')
+        .then(function (x) { return x.ok ? x.json() : Promise.reject(); })
+        .then(function (list) {
+          var n = 0;
+          list.forEach(function (rel) { (rel.assets || []).forEach(function (a) { n += a.download_count || 0; }); });
+          return n;
+        });
+    })).then(function (arr) {
+      countValue = arr.reduce(function (a, b) { return a + b; }, 0);
+      try { localStorage.setItem('sk_count', JSON.stringify({ k: key, t: Date.now(), v: countValue })); } catch (e) {}
+      renderCount();
+    }).catch(function () {});
+  }
+
+  function apply(text) {
+    cfg = parse(text);
+    [['android', '.dd-android'], ['windows', '.dd-win']].forEach(function (p) {
+      var a = document.querySelector(p[1]);
+      var url = cfg.dl[p[0]];
+      a.parentNode.hidden = !url;
+      a.href = url || '#';
+    });
+    if (cfg.pv.title) document.title = cfg.pv.title;
+    renderLang();
+    loadCount();
+    maybeAsk();
+  }
+
+  function loadConfig() {
+    var fallback = $('dDefault').textContent;
+    fetch('d.txt', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(apply)
+      .catch(function () { apply(fallback); });
+  }
+  var topBar = $('top');
+  var slot = $('dd');
+  var HEAD_H = 56, TARGET_H = 36;
+  var nat = { w: 0, h: 0 };
+  var ticking = false;
+  function layout() {
+    if (!nat.h) return;
+    var s = TARGET_H / nat.h;
+    var y0 = window.pageYOffset || 0;
+    var sr = slot.getBoundingClientRect();
+    var targetTop = (HEAD_H - TARGET_H) / 2;
+    var dist = sr.top + y0 - targetTop;
+    var t = dist > 0 ? Math.min(1, Math.max(0, y0 / dist)) : 1;
+    var e = t * t * (3 - 2 * t);                         
+    var x = sr.left + (12 - sr.left) * e;
+    var y = Math.max(sr.top, targetTop);            
+    ddBtn.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + (1 + (s - 1) * e) + ')';
+    topBar.style.setProperty('--sy', String(Math.round(y0)));
+    var left = 12 + nat.w * s + 14;
+    countEl.style.left = left + 'px';
+    countEl.style.maxWidth = 'calc(100% - ' + (left + 110) + 'px)';
+    countEl.style.opacity = String(Math.max(0, (t - .5) * 2));
+  }
+  function measure() {
+    slot.classList.remove('fixed');
+    ddBtn.style.transform = 'none';
+    slot.style.width = '';
+    slot.style.height = '';
+    nat.w = ddBtn.offsetWidth;
+    nat.h = ddBtn.offsetHeight;
+    slot.style.width = nat.w + 'px';
+    slot.style.height = nat.h + 'px';
+    slot.classList.add('fixed');
+    layout();
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; layout(); });
+  }, { passive: true });
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+  measure();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+  loadConfig();
+  var carousel = document.getElementById('carousel');
+  var track = document.getElementById('track');
+  var dotsBox = document.getElementById('dots');
+  var photos = [];
+
+  function probe(n, k, done) {
+    if (k >= EXTS.length) return done(null);
+    var src = 'photo/' + n + '.' + EXTS[k];
+    var img = new Image();
+    img.onload = function () { done(src); };
+    img.onerror = function () { probe(n, k + 1, done); };
+    img.src = src;
+  }
+
+  function findPhotos(n) {
+    probe(n, 0, function (src) {
+      if (src) { photos.push(src); findPhotos(n + 1); }
+      else initCarousel();
+    });
+  }
+
+  function initCarousel() {
+    if (!photos.length) return;
+    var dragMoved = false;
+    carousel.hidden = false;
+
+    photos.forEach(function (src, i) {
+      var s = document.createElement('div');
+      s.className = 'slide';
+      var im = document.createElement('img');
+      im.src = src;
+      im.alt = 'Скриншот ' + (i + 1);
+      im.draggable = false;
+      im.addEventListener('click', function () {
+        if (dragMoved) return;
+        lbImg.src = src;
+        lb.hidden = false;
+      });
+      s.appendChild(im);
+      track.appendChild(s);
+
+      var d = document.createElement('button');
+      d.className = 'dot';
+      d.setAttribute('aria-label', 'Фото ' + (i + 1));
+      d.onclick = function () { userGo(i); };
+      dotsBox.appendChild(d);
+    });
+
+    var dots = dotsBox.children;
+    var timer = null;
+    var pausedUntil = 0;
+
+    function current() {
+      return Math.round(track.scrollLeft / track.clientWidth);
+    }
+    function mark() {
+      var c = Math.min(current(), photos.length - 1);
+      for (var i = 0; i < dots.length; i++) {
+        dots[i].classList.toggle('active', i === c);
+      }
+    }
+    function go(i) {
+      i = (i + photos.length) % photos.length;
+      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+    }
+    function userGo(i) {
+      pausedUntil = Date.now() + PAUSE_MS;
+      go(i);
+    }
+
+    track.addEventListener('scroll', mark);
+    mark();
+
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { userGo(current() - 1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { userGo(current() + 1); e.preventDefault(); }
+    });
+    ['touchstart', 'wheel'].forEach(function (ev) {
+      track.addEventListener(ev, function () { pausedUntil = Date.now() + PAUSE_MS; }, { passive: true });
+    });
+    var down = false, startX = 0, startLeft = 0;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      down = true;
+      dragMoved = false;
+      startX = e.clientX;
+      startLeft = track.scrollLeft;
+      track.classList.add('dragging');
+      pausedUntil = Date.now() + PAUSE_MS;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      if (Math.abs(e.clientX - startX) > 5) dragMoved = true;
+      track.scrollLeft = startLeft - (e.clientX - startX);
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return;
+      down = false;
+      track.classList.remove('dragging');
+      userGo(current());
+    })
+    if (photos.length > 1) {
+      timer = setInterval(function () {
+        if (Date.now() < pausedUntil || document.hidden || !lb.hidden) return;
+        go(current() + 1);
+      }, AUTOPLAY_MS);
+    }
+  }
+
+  findPhotos(1);
+})();
+  </script>
+</body>
+</html>
