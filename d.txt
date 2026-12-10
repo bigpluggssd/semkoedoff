@@ -35,13 +35,13 @@ button 2 text en = TrashBox
  
 !DashBoard
 Релиз!
-Windows - 08.12.26
-Android - 08.12.26
-сайт в бета тесте возможны баги!
+Windows - {08.12.26 red}
+Android - {08.12.26 red}
+ 
 !DashBoard en
 Release!
-Windows - 08.12.26
-Android - 08.12.26
+Windows - {08.12.26 red}
+Android - {08.12.26 red}
  
 !DashBoard settings
 left = auto
@@ -50,7 +50,7 @@ right = auto
 !Preview
 title = Семкоед
 description = Скачать Семкоед для Android и Windows
-url = https://bigpluggssd.github.io/semkoedoff/
+url = https://bigpluggssd.github.io/semkoedoff
 image = photo/images.jpg
 icon = photo/icon.jpg
  
