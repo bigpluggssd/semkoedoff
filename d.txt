@@ -49,7 +49,7 @@ right = auto
  
 !Preview
 title = Семкоед
-description = Скачать Семкоед для Android и Windows
+description = Скачать порт Семкоед для Android и Windows
 url = https://bigpluggssd.github.io/semkoedoff
 image = photo/images.jpg
 icon = photo/icon.jpg
