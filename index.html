@@ -9,11 +9,16 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Семкоед">
   <meta property="og:description" content="Скачать Семкоед для Android и Windows">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:url" content="https://bigpluggssd.github.io/semkoedoff/">
+  <meta property="og:image" content="https://bigpluggssd.github.io/semkoedoff/photo/images.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="photo/icon.png">
   <!--/PREVIEW-->
   <style>
 * { box-sizing: border-box; }
 
+html { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
 html, body {
   margin: 0;
   min-height: 100%;
@@ -45,8 +50,11 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
   font-family: inherit;
   font-size: 1rem;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 .btn-main { background: #2e7d32; font-size: 1.4rem; padding: 16px 48px; }
+
+/* шапка: стеклянная, с размытием и бликами */
 .top {
   position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 50;
   display: flex; align-items: center; justify-content: flex-end; padding: 0 6px 0 12px;
@@ -57,12 +65,23 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
   backdrop-filter: blur(14px) saturate(1.8) brightness(1.15);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -1px 0 rgba(255, 255, 255, .08), 0 8px 24px rgba(0, 0, 0, .35);
 }
+/* блик, который скользит при прокрутке */
 .top::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(105deg, transparent 0, rgba(255, 255, 255, .22) 6%, rgba(255, 255, 255, .05) 12%, transparent 20%);
-  background-size: 520px 100%; background-repeat: repeat-x;
+  /* колоколообразный блик: плавно появляется и плавно гаснет, края всегда прозрачные */
+  background: linear-gradient(100deg,
+    transparent 0%, transparent 8%,
+    rgba(255, 255, 255, .02) 11%, rgba(255, 255, 255, .06) 14%, rgba(255, 255, 255, .12) 17%,
+    rgba(255, 255, 255, .18) 20%, rgba(255, 255, 255, .22) 23%, rgba(255, 255, 255, .18) 26%,
+    rgba(255, 255, 255, .12) 29%, rgba(255, 255, 255, .06) 32%, rgba(255, 255, 255, .02) 35%,
+    transparent 38%, transparent 100%);
+  background-size: 560px 100%; background-repeat: repeat-x;
   background-position: calc(var(--sy, 0) * -.6px) 0;
+  /* сверху блик ярче, к нижней кромке тает */
+  -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .25));
+  mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .25));
 }
+/* радужная кромка, как преломление света на краю стекла */
 .top::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none;
   background: linear-gradient(90deg, transparent, rgba(0, 220, 255, .55), rgba(255, 90, 220, .55), rgba(255, 210, 60, .5), transparent);
@@ -79,6 +98,8 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
   opacity: 0; pointer-events: none;
 }
 .count[hidden] { display: none; }
+
+/* Download: список по центру экрана, фон размыт */
 .dd { position: relative; }
 .dd.fixed .dd-btn { position: fixed; top: 0; left: 0; z-index: 60; transform-origin: 0 0; will-change: transform; }
 .dd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 220px; }
@@ -94,16 +115,19 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
 .dd-list li[hidden] { display: none; }
 .dd-list a {
   display: flex; align-items: center; gap: 16px; padding: 8px 16px;
-  color: #fff; text-decoration: none; font-weight: 700; font-size: 2rem;
+  color: #fff; text-decoration: none; font-weight: 700; font-size: 2rem; cursor: pointer;
 }
 .dd-list a:focus { outline: none; }
-.yours { font-size: .95rem; font-weight: 400; color: #bbb; }
+.nm { display: flex; flex-direction: column; align-items: flex-start; }
+.yours { font-size: .9rem; font-weight: 400; font-style: italic; color: #999; line-height: 1.2; margin-top: -2px; }
 .yours[hidden] { display: none; }
 .dd-android .ico { color: #3ddc84; }
 .dd-win .ico { color: #00a4ef; }
 .dd-android:hover, .dd-android:focus { color: #3ddc84; }
 .dd-win:hover, .dd-win:focus { color: #00a4ef; }
 .ico { width: 36px; height: 36px; flex: none; }
+
+/* карусель */
 .carousel { width: 100%; }
 .carousel[hidden] { display: none; }
 .track {
@@ -120,9 +144,13 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
 .dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: #555; cursor: pointer; }
 .dot.active { background: #fff; }
+
+/* кнопки из d.txt: до 5 в ряд */
 .stores { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; }
 .stores-row { display: flex; flex-wrap: nowrap; justify-content: center; gap: 12px; max-width: 100%; }
 .stores .btn { min-width: 0; padding: 12px 18px; text-align: center; overflow-wrap: anywhere; }
+
+/* доска внизу страницы */
 .board-wrap { width: 100%; padding: 0 0 48px; }
 .board-wrap[hidden] { display: none; }
 .board {
@@ -130,6 +158,8 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
   background: #1c1c1c; border: 1px solid #333; padding: 16px;
   font-size: 1rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
 }
+
+/* окна с размытым фоном */
 .ov {
   position: fixed; inset: 0; padding: 16px;
   display: flex; align-items: center; justify-content: center;
@@ -148,10 +178,14 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
 .warn-hint[hidden] { display: none; }
 .warn-bar { display: flex; justify-content: center; height: 4px; margin-top: 18px; }
 .warn-fill { height: 100%; width: 100%; background: var(--c, #2e7d32); transform-origin: 50% 50%; will-change: transform; }
+
+/* вопрос «ты с Android?» */
 .ask-text { font-size: 1.2rem; font-weight: 700; padding-right: 28px; }
 .ask-btns { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
 .ask-btns button { border: 0; padding: 10px 16px; font: 600 1rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer; color: #fff; background: #2c2c2c; }
 .ask-btns .yes { background: var(--c, #2e7d32); color: #111; }
+
+/* «Как скачать» */
 .help-box { max-width: 480px; max-height: 85vh; overflow: auto; }
 .help-box h2 { margin: 0 0 8px; font-size: 1.3rem; padding-right: 36px; }
 .acc-item { border-top: 1px solid #333; }
@@ -169,6 +203,8 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
 .acc-item.open .acc-body { grid-template-rows: 1fr; }
 .acc-inner { overflow: hidden; min-height: 0; }
 .acc-inner p { margin: 0; padding: 0 0 16px; white-space: pre-wrap; line-height: 1.5; font-size: .95rem; overflow-wrap: anywhere; }
+
+/* выбор языка */
 .lang-box { max-width: 340px; }
 .lang-opt {
   display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 6px;
@@ -178,6 +214,8 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
 .lang-opt + .lang-opt { border-top: 1px solid #333; }
 .lang-opt.sel::after { content: "\2713"; margin-left: auto; color: #3ddc84; }
 .flag { width: 42px; height: 22px; border-radius: 3px; flex: none; }
+
+/* фото на весь экран */
 .lb {
   position: fixed; inset: 0; z-index: 300; background: rgba(0, 0, 0, .92);
   display: flex; align-items: center; justify-content: center; cursor: zoom-out;
@@ -194,21 +232,23 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
       <button class="hbtn" id="helpBtn" type="button" aria-label="Help">?</button>
     </div>
   </header>
+
   <main>
     <h1>Семкоед</h1>
+
     <div class="dd" id="dd">
       <button class="btn btn-main dd-btn" id="ddBtn" type="button" aria-haspopup="menu" aria-expanded="false">Download <span aria-hidden="true">&#9662;</span></button>
       <ul class="dd-list" id="ddList" role="menu" hidden>
         <li role="none">
-          <a class="dd-android" data-os="android" role="menuitem" href="#">
+          <a class="dd-android" data-os="android" role="menuitem" tabindex="0">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 9a6 6 0 0 1 12 0z"/><path fill="currentColor" d="M6 10h12v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><rect fill="currentColor" x="2.5" y="10" width="2.2" height="6.5" rx="1.1"/><rect fill="currentColor" x="19.3" y="10" width="2.2" height="6.5" rx="1.1"/><rect fill="currentColor" x="8.3" y="16.5" width="2.2" height="5" rx="1.1"/><rect fill="currentColor" x="13.5" y="16.5" width="2.2" height="5" rx="1.1"/><path stroke="currentColor" stroke-width="1" stroke-linecap="round" d="M8 3.3l1.3 2M16 3.3l-1.3 2"/><circle cx="9.5" cy="6.6" r=".8" fill="#111"/><circle cx="14.5" cy="6.6" r=".8" fill="#111"/></svg>
-            <span>Android</span> <span class="yours" hidden></span>
+            <span class="nm"><span>Android</span><span class="yours" hidden></span></span>
           </a>
         </li>
         <li role="none">
-          <a class="dd-win" data-os="windows" role="menuitem" href="#">
+          <a class="dd-win" data-os="windows" role="menuitem" tabindex="0">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
-            <span>Windows</span> <span class="yours" hidden></span>
+            <span class="nm"><span>Windows</span><span class="yours" hidden></span></span>
           </a>
         </li>
       </ul>
@@ -218,9 +258,15 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
       <div class="track" id="track" tabindex="0"></div>
       <div class="dots" id="dots"></div>
     </section>
+
+    <!-- кнопки создаются из d.txt -->
     <div class="stores" id="stores"></div>
   </main>
+
+  <!-- доска создаётся из d.txt -->
   <div class="board-wrap" id="boardWrap" hidden><div class="board" id="board"></div></div>
+
+  <!-- предупреждение перед загрузкой -->
   <div class="ov" id="warn" hidden>
     <div class="box">
       <div class="warn-text" id="warnText"></div>
@@ -228,6 +274,8 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
       <div class="warn-bar"><div class="warn-fill" id="warnFill"></div></div>
     </div>
   </div>
+
+  <!-- вопрос про систему -->
   <div class="ov" id="ask" hidden>
     <div class="box">
       <button class="x" id="askX" type="button" aria-label="Close">&times;</button>
@@ -239,6 +287,8 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
       <div class="warn-bar"><div class="warn-fill" id="askFill"></div></div>
     </div>
   </div>
+
+  <!-- «Как скачать»: тексты из тех же разделов d.txt, что и предупреждение -->
   <div class="ov" id="help" hidden>
     <div class="box help-box" role="dialog" aria-modal="true">
       <button class="x" id="helpX" type="button" aria-label="Close">&times;</button>
@@ -246,6 +296,8 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
       <div id="acc"></div>
     </div>
   </div>
+
+  <!-- выбор языка -->
   <div class="ov" id="lang" hidden>
     <div class="box lang-box" role="dialog" aria-modal="true">
       <button class="x" id="langX" type="button" aria-label="Close">&times;</button>
@@ -253,28 +305,21 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
       <button class="lang-opt" data-lang="en" type="button"><svg class="flag" viewBox="0 0 38 20" aria-hidden="true"><rect y="0.000" width="38" height="1.558" fill="#b22234"/><rect y="1.538" width="38" height="1.558" fill="#fff"/><rect y="3.077" width="38" height="1.558" fill="#b22234"/><rect y="4.615" width="38" height="1.558" fill="#fff"/><rect y="6.154" width="38" height="1.558" fill="#b22234"/><rect y="7.692" width="38" height="1.558" fill="#fff"/><rect y="9.231" width="38" height="1.558" fill="#b22234"/><rect y="10.769" width="38" height="1.558" fill="#fff"/><rect y="12.308" width="38" height="1.558" fill="#b22234"/><rect y="13.846" width="38" height="1.558" fill="#fff"/><rect y="15.385" width="38" height="1.558" fill="#b22234"/><rect y="16.923" width="38" height="1.558" fill="#fff"/><rect y="18.462" width="38" height="1.558" fill="#b22234"/><rect width="15.2" height="10.77" fill="#3c3b6e"/><circle cx="1.60" cy="1.30" r=".55" fill="#fff"/><circle cx="4.20" cy="1.30" r=".55" fill="#fff"/><circle cx="6.80" cy="1.30" r=".55" fill="#fff"/><circle cx="9.40" cy="1.30" r=".55" fill="#fff"/><circle cx="12.00" cy="1.30" r=".55" fill="#fff"/><circle cx="2.90" cy="2.85" r=".55" fill="#fff"/><circle cx="5.50" cy="2.85" r=".55" fill="#fff"/><circle cx="8.10" cy="2.85" r=".55" fill="#fff"/><circle cx="10.70" cy="2.85" r=".55" fill="#fff"/><circle cx="1.60" cy="4.40" r=".55" fill="#fff"/><circle cx="4.20" cy="4.40" r=".55" fill="#fff"/><circle cx="6.80" cy="4.40" r=".55" fill="#fff"/><circle cx="9.40" cy="4.40" r=".55" fill="#fff"/><circle cx="12.00" cy="4.40" r=".55" fill="#fff"/><circle cx="2.90" cy="5.95" r=".55" fill="#fff"/><circle cx="5.50" cy="5.95" r=".55" fill="#fff"/><circle cx="8.10" cy="5.95" r=".55" fill="#fff"/><circle cx="10.70" cy="5.95" r=".55" fill="#fff"/><circle cx="1.60" cy="7.50" r=".55" fill="#fff"/><circle cx="4.20" cy="7.50" r=".55" fill="#fff"/><circle cx="6.80" cy="7.50" r=".55" fill="#fff"/><circle cx="9.40" cy="7.50" r=".55" fill="#fff"/><circle cx="12.00" cy="7.50" r=".55" fill="#fff"/><circle cx="2.90" cy="9.05" r=".55" fill="#fff"/><circle cx="5.50" cy="9.05" r=".55" fill="#fff"/><circle cx="8.10" cy="9.05" r=".55" fill="#fff"/><circle cx="10.70" cy="9.05" r=".55" fill="#fff"/></svg><span>English</span></button>
     </div>
   </div>
-  <div class="lb" id="lb" hidden><img id="lbImg" alt=""></div>
-  <script type="text/plain" id="dDefault">// Файл настроек сайта. Строки, которые начинаются с //, пропускаются.
-// Раздел начинается со строки вида !Название
-// Английская версия раздела: добавь в конец названия en, например  !DashBoard en
-// Если английского текста нет, показывается русский.
 
-!Download
-// ссылки для выпадающего списка Download. Пустая ссылка скрывает пункт.
+  <!-- фото на весь экран -->
+  <div class="lb" id="lb" hidden><img id="lbImg" alt=""></div>
+
+  <!-- запасная копия d.txt: нужна, если браузер не дал прочитать файл (страница открыта с диска) -->
+  <script type="text/plain" id="dDefault">!Download
 android = https://github.com/bigpluggssd/semkoed/releases/latest/download/semkoed.apk
 windows = https://github.com/bigpluggssd/semkoedoff/releases/download/1.0/Semkoed.exe
-// сколько секунд показывать окно с предупреждением перед загрузкой (0 = сразу качать)
 delay = 5
-// подсказка под текстом в окне перед загрузкой
 hint = Загрузка начнётся сама. Нажми вне окна, чтобы отменить.
 hint en = The download starts by itself. Click outside the window to cancel.
-// счётчик «скачали N раз» в шапке: on или off (считает скачивания файлов из релизов GitHub)
 counter = on
-// сколько секунд висит вопрос «ты зашёл с Android?» (0 = не спрашивать)
 detect = 3
 
 !Android warning
-// Текст предупреждения: показывается перед загрузкой и в окне «?».
 Файл .apk установится не из Google Play, поэтому Android может спросить разрешение.
 Разреши установку из этого источника для браузера или файлового менеджера, через который скачиваешь.
 Если Play Protect покажет предупреждение, выбери «Всё равно установить».
@@ -293,46 +338,42 @@ Windows SmartScreen may say "Windows protected your PC" because the file is not 
 Click "More info", then "Run anyway".
 
 !Button
-// button N = ссылка, button N text = надпись, button N text en = надпись по-английски
-// Кнопки идут по номерам. В ряду до 5 штук, шестая и дальше переходят на новую строку.
-button 1 = #
+button 1 = https://bunnyphysx.itch.io/semkoed
 button 1 text = itch.io
-button 2 = #
+button 1 text en = itch.io
+button 2 = https://trashbox.ru/topics/228229/semkoed-port-pod-novyj-android
 button 2 text = TrashBox
-// button 3 = https://example.com
-// button 3 text = Ещё одна
-// button 3 text en = Another one
+button 2 text en = TrashBox
 
 !DashBoard
-// Всё, что ниже, показывается на доске внизу страницы как есть.
-// Пустая строка делает отступ между абзацами. Писать можно сколько угодно.
-Здесь будет текст.
+Релиз!
+Windows - 08.12.26
+Android - 08.12.26
 
 !DashBoard en
-Text goes here.
+Release!
+Windows - 08.12.26
+Android - 08.12.26
 
 !DashBoard settings
-// left и right: отступ доски от края страницы в px, либо auto (по тексту).
 left = auto
 right = auto
 
 !Preview
-// Превью ссылки для Telegram и Discord. Эти строки читает только скрипт apply.py:
-// после правки запусти  python3 apply.py  и залей index.html. Боты не выполняют JavaScript,
-// поэтому напрямую из d.txt при открытии страницы они бы ничего не увидели.
 title = Семкоед
 description = Скачать Семкоед для Android и Windows
-// url = https://ТВОЙ_НИК.github.io/ИМЯ_РЕПО/
-// image = photo/1.jpg
-// icon = photo/icon.png
+url = https://bigpluggssd.github.io/semkoedoff/
+image = photo/images.jpg
+icon = photo/icon.png
 </script>
 
   <script>
 (function () {
-  var AUTOPLAY_MS = 3000; 
-  var PAUSE_MS = 3000; 
+  var AUTOPLAY_MS = 3000;   // сколько фото на экране (мс)
+  var PAUSE_MS = 3000;      // пауза после ручного листания
   var EXTS = ['jpg', 'png', 'webp', 'jpeg'];
   function $(id) { return document.getElementById(id); }
+
   var lb = $('lb'), lbImg = $('lbImg');
   var warnEl = $('warn'), warnText = $('warnText'), warnHint = $('warnHint'), warnFill = $('warnFill');
   var askEl = $('ask'), askText = $('askText'), askYes = $('askYes'), askNo = $('askNo'), askFill = $('askFill');
@@ -341,6 +382,8 @@ description = Скачать Семкоед для Android и Windows
   var countEl = $('count'), langBtn = $('langBtn');
   var warnAnim = null, askAnim = null, countValue = null, asked = false;
   var cfg = { dl: {}, warn: { android: {}, windows: {} }, pv: {}, btns: {}, board: {}, set: {} };
+
+  /* ---------- язык ---------- */
   var lang = 'ru';
   try {
     var sl = localStorage.getItem('sk_lang');
@@ -348,6 +391,7 @@ description = Скачать Семкоед для Android и Windows
     else if (!/^ru/i.test(navigator.language || '')) lang = 'en';
   } catch (e) {}
   document.documentElement.lang = lang;
+
   function pluralRu(n) {
     var a = n % 10, b = n % 100;
     if (a === 1 && b !== 11) return 'раз';
@@ -374,6 +418,8 @@ description = Скачать Семкоед для Android и Windows
   };
   function t(k) { return T[lang][k]; }
   function pick(obj) { return (obj && (obj[lang] || obj.ru)) || ''; }
+
+  /* ---------- система пользователя ---------- */
   var ua = navigator.userAgent || '';
   var detected = /android/i.test(ua) ? 'android' : (/windows/i.test(ua) ? 'windows' : null);
   var OSNAME = { android: 'Android', windows: 'Windows' };
@@ -388,7 +434,7 @@ description = Скачать Семкоед для Android и Windows
       a.parentNode.classList.toggle('mine', p[0] === mine);
       var y = a.querySelector('.yours');
       y.hidden = p[0] !== mine;
-      y.textContent = '· ' + t('mine');
+      y.textContent = '\u21AA ' + t('mine');
     });
   }
 
@@ -419,6 +465,8 @@ description = Скачать Семкоед для Android и Windows
     if (saved && saved.os === detected) return;
     showAsk(detected, sec);
   }
+
+  /* ---------- Download: список платформ ---------- */
   function ddSet(open) {
     ddList.hidden = !open;
     ddBtn.setAttribute('aria-expanded', String(open));
@@ -466,6 +514,12 @@ description = Скачать Семкоед для Android и Windows
     if (text && sec > 0) showWarn(os, text, url, sec);
     else startDownload(url);
   });
+
+  ddList.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (e.target.click) e.target.click(); }
+  });
+
+  /* ---------- закрытие окон ---------- */
   warnEl.addEventListener('click', function (e) { if (e.target === warnEl) closeWarn(); });
   lb.addEventListener('click', function () { lb.hidden = true; });
   help.addEventListener('click', function (e) { if (e.target === help) help.hidden = true; });
@@ -477,6 +531,8 @@ description = Скачать Семкоед для Android и Windows
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { ddSet(false); closeWarn(); closeAsk(); lb.hidden = true; help.hidden = true; langWin.hidden = true; }
   });
+
+  /* ---------- d.txt ---------- */
   function parse(text) {
     text = text.split('<\\/').join('</');
     var section = '', slang = 'ru';
@@ -485,7 +541,7 @@ description = Скачать Семкоед для Android и Windows
     var warn = { android: { ru: [], en: [] }, windows: { ru: [], en: [] } };
     text.replace(/\r/g, '').split('\n').forEach(function (raw) {
       var line = raw.trim();
-      if (line.indexOf('//') === 0) return;
+      if (line.indexOf('//') === 0) return;               // комментарий
       var h = /^!\s*(.+)$/.exec(line);
       if (h) {
         var name = h[1].trim().toLowerCase().replace(/\s+/g, ' ');
@@ -531,6 +587,72 @@ description = Скачать Семкоед для Android и Windows
     var n = parseInt(v, 10);
     return isNaN(n) ? null : n;   // null = auto
   }
+
+  /* ---------- цвета на доске ----------
+     Цвет всей строки:       текст {цвет}
+     Цвет части текста:      {текст цвет}
+     Цвет нескольких строк:  {строка 1
+                              строка 2
+                              цвет}
+     Цвет: английское название, #hex или русское (красный, зелёный, синий...). */
+  var RU_COLORS = {
+    'красный': '#ff5252', 'зелёный': '#3ddc84', 'зеленый': '#3ddc84', 'синий': '#4da3ff',
+    'голубой': '#40c4ff', 'жёлтый': '#ffd740', 'желтый': '#ffd740', 'оранжевый': '#ffab40',
+    'фиолетовый': '#b388ff', 'розовый': '#ff80ab', 'белый': '#ffffff', 'серый': '#9e9e9e',
+    'чёрный': '#000000', 'черный': '#000000', 'золотой': '#ffd700', 'бирюзовый': '#1de9b6'
+  };
+  function colorOf(tok) {
+    var c = RU_COLORS[tok.toLowerCase()] || tok;
+    return (window.CSS && CSS.supports && CSS.supports('color', c)) ? c : null;
+  }
+  function parseColored(text) {
+    // 1) многострочный блок { ... цвет } превращаем в строки «текст {цвет}»
+    text = text.replace(/\{([^{}]*\n[^{}]*)\}/g, function (whole, inner) {
+      var m = /(\S+)\s*$/.exec(inner);
+      if (!m || !colorOf(m[1])) return whole;
+      var body = inner.slice(0, m.index).replace(/^\s+/, '').replace(/\s+$/, '');
+      return body.split('\n').map(function (l) {
+        l = l.trim();
+        return l ? l + ' {' + m[1] + '}' : '';
+      }).join('\n');
+    });
+    // 2) по строкам: цвет строки и цветные куски
+    return text.split('\n').map(function (line) {
+      var lineColor = null;
+      var lm = /^(.*?)\s*\{\s*(\S+)\s*\}\s*$/.exec(line);
+      if (lm && colorOf(lm[2])) { lineColor = colorOf(lm[2]); line = lm[1]; }
+      var segs = [], re = /\{([^{}]+)\}/g, last = 0, m;
+      while ((m = re.exec(line))) {
+        var mm = /^(.*?)\s+(\S+)\s*$/.exec(m[1]);
+        var col = mm && colorOf(mm[2]);
+        if (!col) continue;                                  // не цвет: остаётся обычным текстом
+        if (m.index > last) segs.push({ t: line.slice(last, m.index), c: lineColor });
+        segs.push({ t: mm[1], c: col });
+        last = m.index + m[0].length;
+      }
+      if (last < line.length) segs.push({ t: line.slice(last), c: lineColor });
+      return segs;
+    });
+  }
+  function renderBoard(el, text) {
+    el.textContent = '';
+    var lines = parseColored(text);
+    lines.forEach(function (segs, i) {
+      segs.forEach(function (sg) {
+        if (sg.c) {
+          var sp = document.createElement('span');
+          sp.style.color = sg.c;
+          sp.textContent = sg.t;
+          el.appendChild(sp);
+        } else {
+          el.appendChild(document.createTextNode(sg.t));
+        }
+      });
+      if (i < lines.length - 1) el.appendChild(document.createTextNode('\n'));
+    });
+  }
+
+  /* всё, что зависит от языка, перерисовывается тут */
   var CHEV = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function buildHelp() {
     acc.textContent = '';
@@ -594,20 +716,26 @@ description = Скачать Семкоед для Android и Windows
       row.className = 'stores-row';
       nums.slice(i, i + 5).forEach(function (n) {
         var b = cfg.btns[n];
-        var a = document.createElement('a');
+        var a = document.createElement('a');          // без href, чтобы браузер не показывал адрес внизу окна
         a.className = 'btn';
-        a.href = b.url || '#';
-        if (b.url && b.url !== '#') { a.target = '_blank'; a.rel = 'noopener'; }
+        a.setAttribute('role', 'link');
+        a.tabIndex = 0;
         a.textContent = pick(b.text) || ('Button ' + n);
+        var go = function () { if (b.url && b.url !== '#') window.open(b.url, '_blank', 'noopener'); };
+        a.addEventListener('click', go);
+        a.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+        });
         row.appendChild(a);
       });
       box.appendChild(row);
     }
+
     var wrap = $('boardWrap');
     var board = $('board');
     var txt = pick(cfg.board);
     if (txt) {
-      board.textContent = txt;
+      renderBoard(board, txt);
       var L = px(cfg.set.left), R = px(cfg.set.right);
       board.style.marginLeft = L === null ? 'auto' : L + 'px';
       board.style.marginRight = R === null ? 'auto' : R + 'px';
@@ -627,6 +755,8 @@ description = Скачать Семкоед для Android и Windows
     b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); langWin.hidden = true; });
   });
   $('helpBtn').addEventListener('click', function () { help.hidden = false; });
+
+  /* ---------- счётчик скачиваний (из релизов GitHub) ---------- */
   function repoOf(u) {
     var m = /github\.com\/([^\/]+)\/([^\/]+)\//i.exec(u || '');
     return m ? m[1] + '/' + m[2] : null;
@@ -665,9 +795,13 @@ description = Скачать Семкоед для Android и Windows
       var a = document.querySelector(p[1]);
       var url = cfg.dl[p[0]];
       a.parentNode.hidden = !url;
-      a.href = url || '#';
     });
     if (cfg.pv.title) document.title = cfg.pv.title;
+    if (cfg.pv.icon) {                                  // иконка вкладки берётся из d.txt и без apply.py
+      var ic = document.querySelector('link[rel="icon"]');
+      if (!ic) { ic = document.createElement('link'); ic.rel = 'icon'; document.head.appendChild(ic); }
+      ic.href = cfg.pv.icon;
+    }
     renderLang();
     loadCount();
     maybeAsk();
@@ -680,6 +814,8 @@ description = Скачать Семкоед для Android и Windows
       .then(apply)
       .catch(function () { apply(fallback); });
   }
+
+  /* ---------- шапка: Download при прокрутке переезжает в левый угол ---------- */
   var topBar = $('top');
   var slot = $('dd');
   var HEAD_H = 56, TARGET_H = 36;
@@ -693,9 +829,9 @@ description = Скачать Семкоед для Android и Windows
     var targetTop = (HEAD_H - TARGET_H) / 2;
     var dist = sr.top + y0 - targetTop;
     var t = dist > 0 ? Math.min(1, Math.max(0, y0 / dist)) : 1;
-    var e = t * t * (3 - 2 * t);                         
+    var e = t * t * (3 - 2 * t);                          // плавный старт и финиш
     var x = sr.left + (12 - sr.left) * e;
-    var y = Math.max(sr.top, targetTop);            
+    var y = Math.max(sr.top, targetTop);                  // едет со страницей, потом прилипает к шапке
     ddBtn.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + (1 + (s - 1) * e) + ')';
     topBar.style.setProperty('--sy', String(Math.round(y0)));
     var left = 12 + nat.w * s + 14;
@@ -726,6 +862,8 @@ description = Скачать Семкоед для Android и Windows
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
   loadConfig();
+
+  /* ---------- Карусель: photo/1.jpg, photo/2.png, ... ---------- */
   var carousel = document.getElementById('carousel');
   var track = document.getElementById('track');
   var dotsBox = document.getElementById('dots');
@@ -803,9 +941,13 @@ description = Скачать Семкоед для Android и Windows
       if (e.key === 'ArrowLeft') { userGo(current() - 1); e.preventDefault(); }
       if (e.key === 'ArrowRight') { userGo(current() + 1); e.preventDefault(); }
     });
+
+    // любое ручное действие ставит автолистание на паузу
     ['touchstart', 'wheel'].forEach(function (ev) {
       track.addEventListener(ev, function () { pausedUntil = Date.now() + PAUSE_MS; }, { passive: true });
     });
+
+    // перетаскивание мышью
     var down = false, startX = 0, startLeft = 0;
     track.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse') return;
@@ -826,7 +968,9 @@ description = Скачать Семкоед для Android и Windows
       down = false;
       track.classList.remove('dragging');
       userGo(current());
-    })
+    });
+
+    // само крутится
     if (photos.length > 1) {
       timer = setInterval(function () {
         if (Date.now() < pausedUntil || document.hidden || !lb.hidden) return;
