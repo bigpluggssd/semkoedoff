@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!--PREVIEW-->
   <title>Семкоед</title>
   <meta name="description" content="Скачать Семкоед для Android и Windows">
   <meta property="og:type" content="website">
@@ -13,7 +12,6 @@
   <meta property="og:image" content="https://bigpluggssd.github.io/semkoedoff/photo/images.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="photo/icon.png">
-  <!--/PREVIEW-->
   <style>
 * { box-sizing: border-box; }
 
@@ -53,8 +51,6 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
   -webkit-tap-highlight-color: transparent;
 }
 .btn-main { background: #2e7d32; font-size: 1.4rem; padding: 16px 48px; }
-
-/* шапка: стеклянная, с размытием и бликами */
 .top {
   position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 50;
   display: flex; align-items: center; justify-content: flex-end; padding: 0 6px 0 12px;
@@ -65,10 +61,8 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
   backdrop-filter: blur(14px) saturate(1.8) brightness(1.15);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -1px 0 rgba(255, 255, 255, .08), 0 8px 24px rgba(0, 0, 0, .35);
 }
-/* блик, который скользит при прокрутке */
 .top::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  /* колоколообразный блик: плавно появляется и плавно гаснет, края всегда прозрачные */
   background: linear-gradient(100deg,
     transparent 0%, transparent 8%,
     rgba(255, 255, 255, .02) 11%, rgba(255, 255, 255, .06) 14%, rgba(255, 255, 255, .12) 17%,
@@ -77,11 +71,9 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
     transparent 38%, transparent 100%);
   background-size: 560px 100%; background-repeat: repeat-x;
   background-position: calc(var(--sy, 0) * -.6px) 0;
-  /* сверху блик ярче, к нижней кромке тает */
   -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .25));
   mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, .25));
 }
-/* радужная кромка, как преломление света на краю стекла */
 .top::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none;
   background: linear-gradient(90deg, transparent, rgba(0, 220, 255, .55), rgba(255, 90, 220, .55), rgba(255, 210, 60, .5), transparent);
@@ -98,8 +90,6 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
   opacity: 0; pointer-events: none;
 }
 .count[hidden] { display: none; }
-
-/* Download: список по центру экрана, фон размыт */
 .dd { position: relative; }
 .dd.fixed .dd-btn { position: fixed; top: 0; left: 0; z-index: 60; transform-origin: 0 0; will-change: transform; }
 .dd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 220px; }
@@ -126,8 +116,6 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
 .dd-android:hover, .dd-android:focus { color: #3ddc84; }
 .dd-win:hover, .dd-win:focus { color: #00a4ef; }
 .ico { width: 36px; height: 36px; flex: none; }
-
-/* карусель */
 .carousel { width: 100%; }
 .carousel[hidden] { display: none; }
 .track {
@@ -144,13 +132,9 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
 .dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: #555; cursor: pointer; }
 .dot.active { background: #fff; }
-
-/* кнопки из d.txt: до 5 в ряд */
 .stores { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; }
 .stores-row { display: flex; flex-wrap: nowrap; justify-content: center; gap: 12px; max-width: 100%; }
 .stores .btn { min-width: 0; padding: 12px 18px; text-align: center; overflow-wrap: anywhere; }
-
-/* доска внизу страницы */
 .board-wrap { width: 100%; padding: 0 0 48px; }
 .board-wrap[hidden] { display: none; }
 .board {
@@ -158,8 +142,6 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
   background: #1c1c1c; border: 1px solid #333; padding: 16px;
   font-size: 1rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
 }
-
-/* окна с размытым фоном */
 .ov {
   position: fixed; inset: 0; padding: 16px;
   display: flex; align-items: center; justify-content: center;
@@ -178,14 +160,10 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
 .warn-hint[hidden] { display: none; }
 .warn-bar { display: flex; justify-content: center; height: 4px; margin-top: 18px; }
 .warn-fill { height: 100%; width: 100%; background: var(--c, #2e7d32); transform-origin: 50% 50%; will-change: transform; }
-
-/* вопрос «ты с Android?» */
 .ask-text { font-size: 1.2rem; font-weight: 700; padding-right: 28px; }
 .ask-btns { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
 .ask-btns button { border: 0; padding: 10px 16px; font: 600 1rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer; color: #fff; background: #2c2c2c; }
 .ask-btns .yes { background: var(--c, #2e7d32); color: #111; }
-
-/* «Как скачать» */
 .help-box { max-width: 480px; max-height: 85vh; overflow: auto; }
 .help-box h2 { margin: 0 0 8px; font-size: 1.3rem; padding-right: 36px; }
 .acc-item { border-top: 1px solid #333; }
@@ -203,8 +181,6 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
 .acc-item.open .acc-body { grid-template-rows: 1fr; }
 .acc-inner { overflow: hidden; min-height: 0; }
 .acc-inner p { margin: 0; padding: 0 0 16px; white-space: pre-wrap; line-height: 1.5; font-size: .95rem; overflow-wrap: anywhere; }
-
-/* выбор языка */
 .lang-box { max-width: 340px; }
 .lang-opt {
   display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 6px;
@@ -214,8 +190,6 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
 .lang-opt + .lang-opt { border-top: 1px solid #333; }
 .lang-opt.sel::after { content: "\2713"; margin-left: auto; color: #3ddc84; }
 .flag { width: 42px; height: 22px; border-radius: 3px; flex: none; }
-
-/* фото на весь экран */
 .lb {
   position: fixed; inset: 0; z-index: 300; background: rgba(0, 0, 0, .92);
   display: flex; align-items: center; justify-content: center; cursor: zoom-out;
@@ -258,15 +232,9 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
       <div class="track" id="track" tabindex="0"></div>
       <div class="dots" id="dots"></div>
     </section>
-
-    <!-- кнопки создаются из d.txt -->
     <div class="stores" id="stores"></div>
   </main>
-
-  <!-- доска создаётся из d.txt -->
   <div class="board-wrap" id="boardWrap" hidden><div class="board" id="board"></div></div>
-
-  <!-- предупреждение перед загрузкой -->
   <div class="ov" id="warn" hidden>
     <div class="box">
       <div class="warn-text" id="warnText"></div>
@@ -274,8 +242,6 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
       <div class="warn-bar"><div class="warn-fill" id="warnFill"></div></div>
     </div>
   </div>
-
-  <!-- вопрос про систему -->
   <div class="ov" id="ask" hidden>
     <div class="box">
       <button class="x" id="askX" type="button" aria-label="Close">&times;</button>
@@ -287,8 +253,6 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
       <div class="warn-bar"><div class="warn-fill" id="askFill"></div></div>
     </div>
   </div>
-
-  <!-- «Как скачать»: тексты из тех же разделов d.txt, что и предупреждение -->
   <div class="ov" id="help" hidden>
     <div class="box help-box" role="dialog" aria-modal="true">
       <button class="x" id="helpX" type="button" aria-label="Close">&times;</button>
@@ -296,8 +260,6 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
       <div id="acc"></div>
     </div>
   </div>
-
-  <!-- выбор языка -->
   <div class="ov" id="lang" hidden>
     <div class="box lang-box" role="dialog" aria-modal="true">
       <button class="x" id="langX" type="button" aria-label="Close">&times;</button>
@@ -305,11 +267,7 @@ h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 5rem); }
       <button class="lang-opt" data-lang="en" type="button"><svg class="flag" viewBox="0 0 38 20" aria-hidden="true"><rect y="0.000" width="38" height="1.558" fill="#b22234"/><rect y="1.538" width="38" height="1.558" fill="#fff"/><rect y="3.077" width="38" height="1.558" fill="#b22234"/><rect y="4.615" width="38" height="1.558" fill="#fff"/><rect y="6.154" width="38" height="1.558" fill="#b22234"/><rect y="7.692" width="38" height="1.558" fill="#fff"/><rect y="9.231" width="38" height="1.558" fill="#b22234"/><rect y="10.769" width="38" height="1.558" fill="#fff"/><rect y="12.308" width="38" height="1.558" fill="#b22234"/><rect y="13.846" width="38" height="1.558" fill="#fff"/><rect y="15.385" width="38" height="1.558" fill="#b22234"/><rect y="16.923" width="38" height="1.558" fill="#fff"/><rect y="18.462" width="38" height="1.558" fill="#b22234"/><rect width="15.2" height="10.77" fill="#3c3b6e"/><circle cx="1.60" cy="1.30" r=".55" fill="#fff"/><circle cx="4.20" cy="1.30" r=".55" fill="#fff"/><circle cx="6.80" cy="1.30" r=".55" fill="#fff"/><circle cx="9.40" cy="1.30" r=".55" fill="#fff"/><circle cx="12.00" cy="1.30" r=".55" fill="#fff"/><circle cx="2.90" cy="2.85" r=".55" fill="#fff"/><circle cx="5.50" cy="2.85" r=".55" fill="#fff"/><circle cx="8.10" cy="2.85" r=".55" fill="#fff"/><circle cx="10.70" cy="2.85" r=".55" fill="#fff"/><circle cx="1.60" cy="4.40" r=".55" fill="#fff"/><circle cx="4.20" cy="4.40" r=".55" fill="#fff"/><circle cx="6.80" cy="4.40" r=".55" fill="#fff"/><circle cx="9.40" cy="4.40" r=".55" fill="#fff"/><circle cx="12.00" cy="4.40" r=".55" fill="#fff"/><circle cx="2.90" cy="5.95" r=".55" fill="#fff"/><circle cx="5.50" cy="5.95" r=".55" fill="#fff"/><circle cx="8.10" cy="5.95" r=".55" fill="#fff"/><circle cx="10.70" cy="5.95" r=".55" fill="#fff"/><circle cx="1.60" cy="7.50" r=".55" fill="#fff"/><circle cx="4.20" cy="7.50" r=".55" fill="#fff"/><circle cx="6.80" cy="7.50" r=".55" fill="#fff"/><circle cx="9.40" cy="7.50" r=".55" fill="#fff"/><circle cx="12.00" cy="7.50" r=".55" fill="#fff"/><circle cx="2.90" cy="9.05" r=".55" fill="#fff"/><circle cx="5.50" cy="9.05" r=".55" fill="#fff"/><circle cx="8.10" cy="9.05" r=".55" fill="#fff"/><circle cx="10.70" cy="9.05" r=".55" fill="#fff"/></svg><span>English</span></button>
     </div>
   </div>
-
-  <!-- фото на весь экран -->
   <div class="lb" id="lb" hidden><img id="lbImg" alt=""></div>
-
-  <!-- запасная копия d.txt: нужна, если браузер не дал прочитать файл (страница открыта с диска) -->
   <script type="text/plain" id="dDefault">!Download
 android = https://github.com/bigpluggssd/semkoed/releases/latest/download/semkoed.apk
 windows = https://github.com/bigpluggssd/semkoedoff/releases/download/1.0/Semkoed.exe
@@ -369,11 +327,10 @@ icon = photo/icon.png
 
   <script>
 (function () {
-  var AUTOPLAY_MS = 3000;   // сколько фото на экране (мс)
-  var PAUSE_MS = 3000;      // пауза после ручного листания
+  var AUTOPLAY_MS = 3000;   
+  var PAUSE_MS = 3000;     
   var EXTS = ['jpg', 'png', 'webp', 'jpeg'];
   function $(id) { return document.getElementById(id); }
-
   var lb = $('lb'), lbImg = $('lbImg');
   var warnEl = $('warn'), warnText = $('warnText'), warnHint = $('warnHint'), warnFill = $('warnFill');
   var askEl = $('ask'), askText = $('askText'), askYes = $('askYes'), askNo = $('askNo'), askFill = $('askFill');
@@ -382,8 +339,6 @@ icon = photo/icon.png
   var countEl = $('count'), langBtn = $('langBtn');
   var warnAnim = null, askAnim = null, countValue = null, asked = false;
   var cfg = { dl: {}, warn: { android: {}, windows: {} }, pv: {}, btns: {}, board: {}, set: {} };
-
-  /* ---------- язык ---------- */
   var lang = 'ru';
   try {
     var sl = localStorage.getItem('sk_lang');
@@ -391,7 +346,6 @@ icon = photo/icon.png
     else if (!/^ru/i.test(navigator.language || '')) lang = 'en';
   } catch (e) {}
   document.documentElement.lang = lang;
-
   function pluralRu(n) {
     var a = n % 10, b = n % 100;
     if (a === 1 && b !== 11) return 'раз';
@@ -418,15 +372,12 @@ icon = photo/icon.png
   };
   function t(k) { return T[lang][k]; }
   function pick(obj) { return (obj && (obj[lang] || obj.ru)) || ''; }
-
-  /* ---------- система пользователя ---------- */
   var ua = navigator.userAgent || '';
   var detected = /android/i.test(ua) ? 'android' : (/windows/i.test(ua) ? 'windows' : null);
   var OSNAME = { android: 'Android', windows: 'Windows' };
   function getSaved() { try { return JSON.parse(localStorage.getItem('sk_platform') || 'null'); } catch (e) { return null; } }
   function save(o) { try { localStorage.setItem('sk_platform', JSON.stringify(o)); } catch (e) {} }
   var saved = getSaved();
-
   function markMine() {
     var mine = saved && saved.yes ? saved.os : null;
     [['android', '.dd-android'], ['windows', '.dd-win']].forEach(function (p) {
@@ -452,7 +403,7 @@ icon = photo/icon.png
       [{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }],
       { duration: sec * 1000, easing: 'linear', fill: 'forwards' }
     );
-    askAnim.onfinish = closeAsk;                   // время вышло: ответ не засчитан
+    askAnim.onfinish = closeAsk; 
     askYes.onclick = function () { save({ os: os, yes: true }); saved = getSaved(); closeAsk(); markMine(); };
     askNo.onclick = function () { save({ os: os, yes: false }); saved = getSaved(); closeAsk(); markMine(); };
   }
@@ -465,15 +416,12 @@ icon = photo/icon.png
     if (saved && saved.os === detected) return;
     showAsk(detected, sec);
   }
-
-  /* ---------- Download: список платформ ---------- */
   function ddSet(open) {
     ddList.hidden = !open;
     ddBtn.setAttribute('aria-expanded', String(open));
   }
   ddBtn.addEventListener('click', function (e) { e.stopPropagation(); ddSet(ddList.hidden); });
   document.addEventListener('click', function () { ddSet(false); });
-
   function startDownload(url) {
     var a = document.createElement('a');
     a.href = url;
@@ -518,8 +466,6 @@ icon = photo/icon.png
   ddList.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (e.target.click) e.target.click(); }
   });
-
-  /* ---------- закрытие окон ---------- */
   warnEl.addEventListener('click', function (e) { if (e.target === warnEl) closeWarn(); });
   lb.addEventListener('click', function () { lb.hidden = true; });
   help.addEventListener('click', function (e) { if (e.target === help) help.hidden = true; });
@@ -531,8 +477,6 @@ icon = photo/icon.png
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { ddSet(false); closeWarn(); closeAsk(); lb.hidden = true; help.hidden = true; langWin.hidden = true; }
   });
-
-  /* ---------- d.txt ---------- */
   function parse(text) {
     text = text.split('<\\/').join('</');
     var section = '', slang = 'ru';
@@ -541,7 +485,7 @@ icon = photo/icon.png
     var warn = { android: { ru: [], en: [] }, windows: { ru: [], en: [] } };
     text.replace(/\r/g, '').split('\n').forEach(function (raw) {
       var line = raw.trim();
-      if (line.indexOf('//') === 0) return;               // комментарий
+      if (line.indexOf('//') === 0) return;       
       var h = /^!\s*(.+)$/.exec(line);
       if (h) {
         var name = h[1].trim().toLowerCase().replace(/\s+/g, ' ');
@@ -585,16 +529,8 @@ icon = photo/icon.png
 
   function px(v) {
     var n = parseInt(v, 10);
-    return isNaN(n) ? null : n;   // null = auto
+    return isNaN(n) ? null : n; 
   }
-
-  /* ---------- цвета на доске ----------
-     Цвет всей строки:       текст {цвет}
-     Цвет части текста:      {текст цвет}
-     Цвет нескольких строк:  {строка 1
-                              строка 2
-                              цвет}
-     Цвет: английское название, #hex или русское (красный, зелёный, синий...). */
   var RU_COLORS = {
     'красный': '#ff5252', 'зелёный': '#3ddc84', 'зеленый': '#3ddc84', 'синий': '#4da3ff',
     'голубой': '#40c4ff', 'жёлтый': '#ffd740', 'желтый': '#ffd740', 'оранжевый': '#ffab40',
@@ -606,7 +542,6 @@ icon = photo/icon.png
     return (window.CSS && CSS.supports && CSS.supports('color', c)) ? c : null;
   }
   function parseColored(text) {
-    // 1) многострочный блок { ... цвет } превращаем в строки «текст {цвет}»
     text = text.replace(/\{([^{}]*\n[^{}]*)\}/g, function (whole, inner) {
       var m = /(\S+)\s*$/.exec(inner);
       if (!m || !colorOf(m[1])) return whole;
@@ -616,7 +551,6 @@ icon = photo/icon.png
         return l ? l + ' {' + m[1] + '}' : '';
       }).join('\n');
     });
-    // 2) по строкам: цвет строки и цветные куски
     return text.split('\n').map(function (line) {
       var lineColor = null;
       var lm = /^(.*?)\s*\{\s*(\S+)\s*\}\s*$/.exec(line);
@@ -625,7 +559,7 @@ icon = photo/icon.png
       while ((m = re.exec(line))) {
         var mm = /^(.*?)\s+(\S+)\s*$/.exec(m[1]);
         var col = mm && colorOf(mm[2]);
-        if (!col) continue;                                  // не цвет: остаётся обычным текстом
+        if (!col) continue;                
         if (m.index > last) segs.push({ t: line.slice(last, m.index), c: lineColor });
         segs.push({ t: mm[1], c: col });
         last = m.index + m[0].length;
@@ -651,8 +585,6 @@ icon = photo/icon.png
       if (i < lines.length - 1) el.appendChild(document.createTextNode('\n'));
     });
   }
-
-  /* всё, что зависит от языка, перерисовывается тут */
   var CHEV = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function buildHelp() {
     acc.textContent = '';
@@ -707,7 +639,6 @@ icon = photo/icon.png
     buildHelp();
     markMine();
     renderCount();
-
     var box = $('stores');
     box.textContent = '';
     var nums = Object.keys(cfg.btns).map(Number).sort(function (a, b) { return a - b; });
@@ -716,7 +647,7 @@ icon = photo/icon.png
       row.className = 'stores-row';
       nums.slice(i, i + 5).forEach(function (n) {
         var b = cfg.btns[n];
-        var a = document.createElement('a');          // без href, чтобы браузер не показывал адрес внизу окна
+        var a = document.createElement('a');
         a.className = 'btn';
         a.setAttribute('role', 'link');
         a.tabIndex = 0;
@@ -755,8 +686,6 @@ icon = photo/icon.png
     b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); langWin.hidden = true; });
   });
   $('helpBtn').addEventListener('click', function () { help.hidden = false; });
-
-  /* ---------- счётчик скачиваний (из релизов GitHub) ---------- */
   function repoOf(u) {
     var m = /github\.com\/([^\/]+)\/([^\/]+)\//i.exec(u || '');
     return m ? m[1] + '/' + m[2] : null;
@@ -797,7 +726,7 @@ icon = photo/icon.png
       a.parentNode.hidden = !url;
     });
     if (cfg.pv.title) document.title = cfg.pv.title;
-    if (cfg.pv.icon) {                                  // иконка вкладки берётся из d.txt и без apply.py
+    if (cfg.pv.icon) {                                
       var ic = document.querySelector('link[rel="icon"]');
       if (!ic) { ic = document.createElement('link'); ic.rel = 'icon'; document.head.appendChild(ic); }
       ic.href = cfg.pv.icon;
@@ -814,8 +743,6 @@ icon = photo/icon.png
       .then(apply)
       .catch(function () { apply(fallback); });
   }
-
-  /* ---------- шапка: Download при прокрутке переезжает в левый угол ---------- */
   var topBar = $('top');
   var slot = $('dd');
   var HEAD_H = 56, TARGET_H = 36;
@@ -829,9 +756,9 @@ icon = photo/icon.png
     var targetTop = (HEAD_H - TARGET_H) / 2;
     var dist = sr.top + y0 - targetTop;
     var t = dist > 0 ? Math.min(1, Math.max(0, y0 / dist)) : 1;
-    var e = t * t * (3 - 2 * t);                          // плавный старт и финиш
+    var e = t * t * (3 - 2 * t);                      
     var x = sr.left + (12 - sr.left) * e;
-    var y = Math.max(sr.top, targetTop);                  // едет со страницей, потом прилипает к шапке
+    var y = Math.max(sr.top, targetTop);      
     ddBtn.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + (1 + (s - 1) * e) + ')';
     topBar.style.setProperty('--sy', String(Math.round(y0)));
     var left = 12 + nat.w * s + 14;
@@ -862,8 +789,6 @@ icon = photo/icon.png
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
   loadConfig();
-
-  /* ---------- Карусель: photo/1.jpg, photo/2.png, ... ---------- */
   var carousel = document.getElementById('carousel');
   var track = document.getElementById('track');
   var dotsBox = document.getElementById('dots');
@@ -941,13 +866,9 @@ icon = photo/icon.png
       if (e.key === 'ArrowLeft') { userGo(current() - 1); e.preventDefault(); }
       if (e.key === 'ArrowRight') { userGo(current() + 1); e.preventDefault(); }
     });
-
-    // любое ручное действие ставит автолистание на паузу
     ['touchstart', 'wheel'].forEach(function (ev) {
       track.addEventListener(ev, function () { pausedUntil = Date.now() + PAUSE_MS; }, { passive: true });
     });
-
-    // перетаскивание мышью
     var down = false, startX = 0, startLeft = 0;
     track.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse') return;
@@ -969,8 +890,6 @@ icon = photo/icon.png
       track.classList.remove('dragging');
       userGo(current());
     });
-
-    // само крутится
     if (photos.length > 1) {
       timer = setInterval(function () {
         if (Date.now() < pausedUntil || document.hidden || !lb.hidden) return;
@@ -978,7 +897,6 @@ icon = photo/icon.png
       }, AUTOPLAY_MS);
     }
   }
-
   findPhotos(1);
 })();
   </script>
